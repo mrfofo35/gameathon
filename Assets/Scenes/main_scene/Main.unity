@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13d6f1755ef1b9d47bc81d79f9d6c20b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroMovement
-  speed: 6
+  speed: 7
   jumpForce: 10
 --- !u!95 &1533477824
 Animator:
