@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.Events;
 using TMPro;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class MiniGameInteract : MonoBehaviour
 {
@@ -8,7 +11,6 @@ public class MiniGameInteract : MonoBehaviour
     [SerializeField] private string promptText = "Etkileşim için E";
     [SerializeField] private Color textColor = Color.white;
     [SerializeField] private float textSize = 4f;
-    [Tooltip("Objenin merkezinden dünya biriminde ne kadar yukarıda dursun")]
     [SerializeField] private float heightOffset = 1.5f;
     [SerializeField] private int sortingOrder = 100;
 
@@ -16,11 +18,7 @@ public class MiniGameInteract : MonoBehaviour
     [SerializeField] private float fadeInDuration = 0.6f;
     [SerializeField] private float fadeOutDuration = 0.3f;
 
-    [Header("Ayarlar")]
-    [SerializeField] private KeyCode interactKey = KeyCode.E;
-
     [Header("Etkileşim")]
-    [Tooltip("Şimdilik boş. Sonra minigame'i buraya bağlarsın.")]
     public UnityEvent onInteract;
 
     private TextMeshPro promptText_TMP;
@@ -37,11 +35,8 @@ public class MiniGameInteract : MonoBehaviour
     {
         GameObject promptObject = new GameObject("InteractPrompt");
         promptObject.transform.SetParent(transform, false);
-
-        // Dünya pozisyonunu ayarla (parent scale'inden etkilenmesin)
         promptObject.transform.position = transform.position + Vector3.up * heightOffset;
 
-        // Parent scale'ini ters orantıyla iptal et, yazı normal boyutta kalsın
         Vector3 parentScale = transform.lossyScale;
         promptObject.transform.localScale = new Vector3(
             1f / Mathf.Max(0.0001f, Mathf.Abs(parentScale.x)),
@@ -54,7 +49,6 @@ public class MiniGameInteract : MonoBehaviour
         promptText_TMP.alignment = TextAlignmentOptions.Center;
         promptText_TMP.sortingOrder = sortingOrder;
 
-        // Başta tamamen saydam
         currentAlpha = 0f;
         targetAlpha = 0f;
         ApplyAlpha();
@@ -62,7 +56,17 @@ public class MiniGameInteract : MonoBehaviour
 
     private void Update()
     {
-        if (playerInRange && Input.GetKeyDown(interactKey))
+        bool eBasildi = false;
+
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+            eBasildi = true;
+#else
+        if (Input.GetKeyDown(KeyCode.E))
+            eBasildi = true;
+#endif
+
+        if (playerInRange && eBasildi)
         {
             onInteract?.Invoke();
         }
@@ -77,7 +81,6 @@ public class MiniGameInteract : MonoBehaviour
         float duration = targetAlpha > currentAlpha ? fadeInDuration : fadeOutDuration;
         float speed = duration > 0f ? 1f / duration : float.MaxValue;
 
-        // Mevcut alfadan devam eder, ileri geri girişte titreme olmaz
         currentAlpha = Mathf.MoveTowards(currentAlpha, targetAlpha, speed * Time.deltaTime);
         ApplyAlpha();
     }
@@ -92,7 +95,6 @@ public class MiniGameInteract : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
-
         playerInRange = true;
         targetAlpha = 1f;
     }
@@ -100,7 +102,6 @@ public class MiniGameInteract : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
-
         playerInRange = false;
         targetAlpha = 0f;
     }
