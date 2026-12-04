@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/main_scene/MagaraIci.unity
     guid: 3bed53cd9db19f644adaf7fb1ba24667
+  - enabled: 1
+    path: Assets/Scenes/main_scene/iskele.unity
+    guid: 8c29862340756f84782a89bc0c787bc0
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
