@@ -6,7 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/Main.unity
+    guid: f8fb6db97fa51204ebcfd2d895db031c
+  - enabled: 1
+    path: Assets/Scenes/efe_desk/efe_test.unity
+    guid: 155f941b8578ce9408ff026ff8d397c8
+  - enabled: 1
+    path: Assets/Scenes/enes_desk/enes_test.unity
+    guid: 104f42b550b1ed148b87bd7908c39be0
+  - enabled: 1
+    path: Assets/Scenes/furkan_desk/furkan_test.unity
+    guid: aa826610fa5ad424ca0291f71ca9a897
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
