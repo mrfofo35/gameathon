@@ -1,48 +1,49 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MagaraGirisi : MonoBehaviour
+public class MagaraGiris : MonoBehaviour
 {
-    public string sahneAdi = "MagaraIci";
-    public GameObject soruPaneli;
-    public TMP_Text soruYazisi;
+    [Header("Geçiş Ayarları")]
+    public string gidilecekSahneAdi = "MagaraSahnesi"; // Eğer yeni bir sahneye geçecekseniz
+    public bool sahneDegistir = true; 
+    public Transform iceridekiSpawnNoktasi; // Eğer aynı sahne içinde mağara içerisine ışınlanacaksanınz
 
-    bool yakinda;
-
-    void Start() => soruPaneli.SetActive(false);
+    private bool oyuncuGirisAlninda = false;
+    private GameObject kahraman;
 
     void Update()
     {
-        if (!yakinda) return;
-
-        if (Input.GetKeyDown(KeyCode.E))
+        // Oyuncu giriş alanındaysa ve E tuşuna basıldıysa
+        if (oyuncuGirisAlninda && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.UpArrow)))
         {
-            if (soruPaneli.activeSelf)
+            if (sahneDegistir)
             {
-                SceneManager.LoadScene(sahneAdi);
+                SceneManager.LoadScene(gidilecekSahneAdi);
             }
-            else
+            else if (kahraman != null && iceridekiSpawnNoktasi != null)
             {
-                soruYazisi.text = "Mağaraya girilsin mi?\n[E] Evet    [Q] Hayır";
-                soruPaneli.SetActive(true);
+                // Aynı sahne içindeyse kamerayı ve karakteri mağara içine taşı
+                kahraman.transform.position = iceridekiSpawnNoktasi.position;
             }
-        }
-        else if (Input.GetKeyDown(KeyCode.Q))
-        {
-            soruPaneli.SetActive(false);
         }
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D col)
     {
-        if (other.CompareTag("Player")) yakinda = true;
+        if (col.CompareTag("Player"))
+        {
+            oyuncuGirisAlninda = true;
+            kahraman = col.gameObject;
+            // İsteğe bağlı: UI'da "Mağaraya girmek için E'ye bas" yazısı çıkarılabilir.
+        }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    void OnTriggerExit2D(Collider2D col)
     {
-        if (!other.CompareTag("Player")) return;
-        yakinda = false;
-        soruPaneli.SetActive(false);
+        if (col.CompareTag("Player"))
+        {
+            oyuncuGirisAlninda = false;
+            kahraman = null;
+        }
     }
 }
