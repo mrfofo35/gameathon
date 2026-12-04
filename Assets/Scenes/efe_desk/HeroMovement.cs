@@ -16,7 +16,11 @@ public class HeroMovement : MonoBehaviour
         get => _oreTutuyor;
         set => _oreTutuyor = value;
     }
-
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void OyunBaslarkenSifirla()
+    {
+        _oreTutuyor = false;
+    }
     Rigidbody2D rb;
     SpriteRenderer sr;
     Animator anim;
