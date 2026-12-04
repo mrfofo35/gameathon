@@ -9,6 +9,11 @@ public class QTEMining : MonoBehaviour
     [Header("QTE Ayarları")]
     [SerializeField] private float tusSuresi = 1.5f;
     [SerializeField] private int gerekenBasimSayisi = 5;
+    [SerializeField] private bool toplamSureAktif = true;
+    [SerializeField] private float toplamMiniGameSuresi = 8f;
+
+    [Header("Etkileşim Bağlantısı")]
+    [SerializeField] private MiniGameInteract etkilesimScripti; // EKLENDİ (İsteğe bağlı seçilebilir)
 
     [Header("UI Görselleri")]
     [SerializeField] private GameObject qteCanvas;
@@ -23,6 +28,7 @@ public class QTEMining : MonoBehaviour
     private string aktifHarf;
     private int basariliBasimlar = 0;
     private float kalanSure;
+    private float kalanToplamSure;
     private bool qteAktif = false;
     private bool baslangicKaresi = false;
     private HeroMovement oyuncuHareketi;
@@ -30,6 +36,7 @@ public class QTEMining : MonoBehaviour
     private void Start()
     {
         if (qteCanvas != null) qteCanvas.SetActive(false);
+        MetinleriSifirla();
     }
 
     public void QTEBaslat()
@@ -51,9 +58,10 @@ public class QTEMining : MonoBehaviour
         qteAktif = true;
         baslangicKaresi = true;
         basariliBasimlar = 0;
-        if (qteCanvas != null) qteCanvas.SetActive(true);
+        kalanToplamSure = toplamMiniGameSuresi;
 
         YeniTusSec();
+        if (qteCanvas != null) qteCanvas.SetActive(true);
     }
 
     private void YeniTusSec()
@@ -65,9 +73,23 @@ public class QTEMining : MonoBehaviour
         }
 
         aktifHarf = harfler[Random.Range(0, harfler.Length)];
+        kalanSure = tusSuresi;
+        UIYazilariniGuncelle();
+    }
+
+    private void UIYazilariniGuncelle()
+    {
         if (tusYazisi != null) tusYazisi.text = aktifHarf;
         if (ilerlemeYazisi != null) ilerlemeYazisi.text = $"{basariliBasimlar} / {gerekenBasimSayisi}";
-        kalanSure = tusSuresi;
+        float gosterilecekSure = toplamSureAktif ? kalanToplamSure : kalanSure;
+        if (sureYazisi != null) sureYazisi.text = $"Süre: {Mathf.Max(0f, gosterilecekSure):F1}s";
+    }
+
+    private void MetinleriSifirla()
+    {
+        if (tusYazisi != null) tusYazisi.text = "";
+        if (ilerlemeYazisi != null) ilerlemeYazisi.text = "";
+        if (sureYazisi != null) sureYazisi.text = "";
     }
 
     private void Update()
@@ -81,9 +103,13 @@ public class QTEMining : MonoBehaviour
         }
 
         kalanSure -= Time.deltaTime;
-        if (sureYazisi != null) sureYazisi.text = $"Süre: {kalanSure:F1}s";
+        if (toplamSureAktif)
+            kalanToplamSure -= Time.deltaTime;
 
-        if (kalanSure <= 0f)
+        float gosterilecekSure = toplamSureAktif ? kalanToplamSure : kalanSure;
+        if (sureYazisi != null) sureYazisi.text = $"Süre: {Mathf.Max(0f, gosterilecekSure):F1}s";
+
+        if ((toplamSureAktif && kalanToplamSure <= 0f) || kalanSure <= 0f)
         {
             QTEKaybedildi();
             return;
@@ -126,6 +152,9 @@ public class QTEMining : MonoBehaviour
     private void QTEKazanildi()
     {
         Debug.Log("Maden başarıyla çıkarıldı!");
+        if (oyuncuHareketi != null)
+            oyuncuHareketi.oreTutuyor = true;
+
         OyunuKapatveSerbestBirak();
     }
 
@@ -138,7 +167,15 @@ public class QTEMining : MonoBehaviour
     private void OyunuKapatveSerbestBirak()
     {
         qteAktif = false;
+        MetinleriSifirla();
         if (qteCanvas != null) qteCanvas.SetActive(false);
+
+        // EKLENDİ: Kazma animasyonunu ve kazma objesini durdur
+        if (etkilesimScripti == null)
+            etkilesimScripti = FindAnyObjectByType<MiniGameInteract>();
+
+        if (etkilesimScripti != null)
+            etkilesimScripti.KazmaBitir();
 
         if (oyuncuHareketi != null)
             oyuncuHareketi.enabled = true;

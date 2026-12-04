@@ -869,6 +869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroMovement
   speed: 12
+  runSpeed: 20
   jumpForce: 10
 --- !u!95 &1533477824
 Animator:
