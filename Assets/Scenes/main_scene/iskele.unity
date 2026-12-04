@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 234079609}
   - component: {fileID: 234079608}
   - component: {fileID: 234079610}
+  - component: {fileID: 234079611}
   m_Layer: 0
   m_Name: fici_bos_64x80_0
   m_TagString: Untagged
@@ -320,7 +321,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -334,8 +335,23 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.8}
+  m_Size: {x: 0.8, y: 0.8}
   m_EdgeRadius: 0
+--- !u!114 &234079611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234079607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52d68c34641ae784eba5cda70fc9f754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiciBirakma
+  bosFiciSprite: {fileID: 3393933434787610899, guid: b14d799f28b84654698905dd88ad1cae, type: 3}
+  doluFiciSprite: {fileID: 1654238030842400822, guid: 11d2d205a0e169744afe45416a66d3ae, type: 3}
+  birdenFazlaBirakilabilir: 1
 --- !u!1 &407949059
 GameObject:
   m_ObjectHideFlags: 0
