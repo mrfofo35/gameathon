@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/main_scene/Main.unity
     guid: f8fb6db97fa51204ebcfd2d895db031c
   - enabled: 1
-    path: Assets/Scenes/efe_desk/efe_test.unity
+    path: Assets/Scenes/ortak_scripts/efe_desk/efe_test.unity
     guid: 155f941b8578ce9408ff026ff8d397c8
   - enabled: 1
     path: Assets/Scenes/enes_desk/enes_test.unity
