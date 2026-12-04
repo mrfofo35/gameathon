@@ -31,6 +31,7 @@ public class HeroMovement : MonoBehaviour
     }
     void Start()
     {
+        Debug.Log("Sahne: " + gameObject.scene.name + " | oreTutuyor: " + oreTutuyor);
         if (anim != null)
             anim.SetBool("oreTutuyor", oreTutuyor);
     }
