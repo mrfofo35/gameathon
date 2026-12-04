@@ -2,44 +2,27 @@ using UnityEngine;
 
 public class Hazard : MonoBehaviour
 {
-    [Header("Yeniden Başlatma / Ceza Ayarları")]
-    public Transform respawnPoint; // Karakterin ışınlanacağı nokta (Boş bırakırsan başladığı yere gider)
-    public int scorePenalty = 2;   // Lavaya düşerse ceza olarak kesilecek skor (İsteğe bağlı)
+    public int damageAmount = 25; // Lavaya değince verilecek hasar
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        CheckHazard(collision.gameObject);
+        CheckDamage(collision.gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        CheckHazard(collision.gameObject);
+        CheckDamage(collision.gameObject);
     }
 
-    void CheckHazard(GameObject hitObject)
+    void CheckDamage(GameObject hitObject)
     {
         if (hitObject.CompareTag("Player"))
         {
-            // 1. Yol: Karakteri respawn noktasına ışınla
-            if (respawnPoint != null)
+            PlayerHealth playerHealth = hitObject.GetComponent<PlayerHealth>();
+            if (playerHealth != null)
             {
-                hitObject.transform.position = respawnPoint.position;
+                playerHealth.TakeDamage(damageAmount);
             }
-            else
-            {
-                // Respawn noktası atanmadıysa hafif yukarı veya başlangıca atabilirsin
-                hitObject.transform.position = new Vector3(0f, 0f, 0f); 
-            }
-
-            // 2. Yol: Eğer varsa envanterindeki madenleri sıfırla veya düşür
-            MiningMinigame minigame = hitObject.GetComponent<MiningMinigame>();
-            if (minigame != null)
-            {
-                // İstersen burada madenleri sıfırlatabilirsin
-                // minigame.ResetInventoryOnDeath(); 
-            }
-
-            Debug.Log("Oyuncu lavya düştü ve yandı!");
         }
     }
 }
