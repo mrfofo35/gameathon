@@ -789,7 +789,7 @@ Transform:
   m_GameObject: {fileID: 1854440376}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.1, y: 0.7, z: -10}
+  m_LocalPosition: {x: 11.1, y: 0.3, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -811,8 +811,8 @@ MonoBehaviour:
   yumusaklik: 0.15
   mesafe: {x: 0, y: 1.5, z: -10}
   sinirKullan: 1
-  minX: -6.1
-  maxX: 12.7
+  minX: -4.6
+  maxX: 11.1
   minY: 0
   maxY: 10
 --- !u!1 &1910521036
