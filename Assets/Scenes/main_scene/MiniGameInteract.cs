@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using TMPro;
+using System.Collections;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -18,6 +19,15 @@ public class MiniGameInteract : MonoBehaviour
     [SerializeField] private float fadeInDuration = 0.6f;
     [SerializeField] private float fadeOutDuration = 0.3f;
 
+    [Header("Tool ve Animasyon Ayarları")]
+    [SerializeField] private GameObject toolObjesi;
+    [SerializeField] private Sprite toolSprite;
+    [SerializeField] private AnimationClip kazmaAnimasyonu;
+    [SerializeField] private string kazmaParametresi = "kaziyor";
+    [SerializeField] private bool triggerOlarakCalistir = false;
+    [SerializeField] private bool minigameBitinceDurdur = true; // EKLENDİ
+    [SerializeField] private float kazmaSuresi = 1.0f;
+
     [Header("Etkileşim")]
     public UnityEvent onInteract;
 
@@ -25,10 +35,25 @@ public class MiniGameInteract : MonoBehaviour
     private float currentAlpha;
     private float targetAlpha;
     private bool playerInRange;
+    private Animator cachedPlayerAnimator;
+    private Coroutine kazmaCoroutine;
+    private bool minigameAktif;
+    private int sonBitisFrame = -1;
 
     private void Start()
     {
         CreatePrompt();
+
+        if (toolObjesi != null)
+        {
+            if (toolSprite != null)
+            {
+                SpriteRenderer toolSr = toolObjesi.GetComponent<SpriteRenderer>();
+                if (toolSr != null)
+                    toolSr.sprite = toolSprite;
+            }
+            toolObjesi.SetActive(false);
+        }
     }
 
     private void CreatePrompt()
@@ -66,12 +91,106 @@ public class MiniGameInteract : MonoBehaviour
             eBasildi = true;
 #endif
 
-        if (playerInRange && eBasildi)
+        if (playerInRange && eBasildi && !minigameAktif && Time.frameCount != sonBitisFrame)
         {
+            KazmaBaslat();
             onInteract?.Invoke();
         }
 
         UpdateFade();
+    }
+
+    public void KazmaBaslat()
+    {
+        minigameAktif = true;
+        if (kazmaCoroutine != null)
+        {
+            StopCoroutine(kazmaCoroutine);
+            kazmaCoroutine = null;
+        }
+
+        if (toolObjesi != null)
+        {
+            if (toolSprite != null)
+            {
+                SpriteRenderer toolSr = toolObjesi.GetComponent<SpriteRenderer>();
+                if (toolSr != null)
+                    toolSr.sprite = toolSprite;
+            }
+            toolObjesi.SetActive(true);
+        }
+
+        Animator anim = PlayerAnimatorGetir();
+        if (anim != null)
+        {
+            if (!string.IsNullOrEmpty(kazmaParametresi))
+            {
+                if (triggerOlarakCalistir)
+                    anim.SetTrigger(kazmaParametresi);
+                else
+                    anim.SetBool(kazmaParametresi, true);
+            }
+
+            if (kazmaAnimasyonu != null)
+                anim.Play(kazmaAnimasyonu.name);
+        }
+
+        // Minigame bitince durdurulacaksa sabit süreyle kapatma; aksi halde süre bitince kapat
+        if (!minigameBitinceDurdur)
+        {
+            float sure = kazmaAnimasyonu != null && kazmaSuresi <= 0f
+                ? kazmaAnimasyonu.length
+                : kazmaSuresi;
+
+            kazmaCoroutine = StartCoroutine(KazmaBitirRoutine(anim, sure));
+        }
+    }
+
+    public void KazmaBitir() // EKLENDİ: Minigame bittiğinde dışarıdan çağrılır
+    {
+        minigameAktif = false;
+        sonBitisFrame = Time.frameCount;
+        if (kazmaCoroutine != null)
+        {
+            StopCoroutine(kazmaCoroutine);
+            kazmaCoroutine = null;
+        }
+
+        Animator anim = PlayerAnimatorGetir();
+        if (!triggerOlarakCalistir && anim != null && !string.IsNullOrEmpty(kazmaParametresi))
+            anim.SetBool(kazmaParametresi, false);
+
+        if (toolObjesi != null)
+            toolObjesi.SetActive(false);
+    }
+
+    private IEnumerator KazmaBitirRoutine(Animator anim, float sure)
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, sure));
+
+        if (!triggerOlarakCalistir && anim != null && !string.IsNullOrEmpty(kazmaParametresi))
+            anim.SetBool(kazmaParametresi, false);
+
+        if (toolObjesi != null)
+            toolObjesi.SetActive(false);
+        minigameAktif = false;
+        kazmaCoroutine = null;
+    }
+
+    private Animator PlayerAnimatorGetir()
+    {
+        if (cachedPlayerAnimator != null)
+            return cachedPlayerAnimator;
+
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+        {
+            cachedPlayerAnimator = player.GetComponent<Animator>();
+            if (cachedPlayerAnimator == null)
+                cachedPlayerAnimator = player.GetComponentInChildren<Animator>();
+        }
+
+        return cachedPlayerAnimator;
     }
 
     private void UpdateFade()
