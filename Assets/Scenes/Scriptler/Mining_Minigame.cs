@@ -1,202 +1,210 @@
-using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
+/// <summary>
+/// Player ("Magaralici") üzerinde durur.
+/// MiniGameInteract tarafından StartMinigame() ile başlatılır.
+/// </summary>
 public class MiningMinigame : MonoBehaviour
 {
-    [Header("UI Referansları")]
-    public GameObject minigamePanel;
-    public TextMeshProUGUI keyText;
-    public TextMeshProUGUI timerText;
-    public TextMeshProUGUI statusText;
+    [Header("UI")]
+    public GameObject minigamePanel;     // Canvas altındaki panel
+    public TMP_Text sequenceText;        // W A S D dizisinin gösterileceği yazı
+    public TMP_Text infoText;            // (Opsiyonel) bilgi/sonuç yazısı
+    public Image timerBar;               // (Opsiyonel) Image Type = Filled
 
-    [Header("Envanter ve Skor Ayarları")]
-    public int maxCapacity = 3;
-    private int currentOresScore = 0; // Çantadaki madenlerin toplam puan değeri
-    private int currentOreCount = 0;   // Çantadaki toplam maden adedi
-    private int totalDeliveredScore = 0;
+    [Header("QTE Ayarları")]
+    public int sequenceLength = 5;
+    public float timePerKey = 2f;        // Her tuş için süre
+    public float resultDisplayTime = 0.6f;
 
-    [Header("Upgrade Maliyetleri")]
-    public int speedUpgradeCost = 5;
+    [Header("Karakter Kontrolü (Opsiyonel)")]
+    public MonoBehaviour movementScript; // Minigame sırasında kapatılacak hareket scripti
+    public Rigidbody2D playerRb;         // Hareketi durdurmak için
 
-    private bool nearMaden = false;
-    private bool nearTeslimat = false;
-    private bool isPlayingMinigame = false;
+    [Header("Reflection Hedefi")]
+    public MonoBehaviour statsScript;    // oreCount/weight değişkeninin bulunduğu script
+    public string oreCountMemberName = "oreCount";
+    public string weightMemberName = "weight";
 
-    private OreData activeOre; // Şu an kazılmakta olan maden
+    public bool IsActive { get; private set; }
 
-    private string[] keys = { "W", "A", "S", "D" };
-    private string currentKey = "";
-    private float gameTimer = 3f;
-    private int requiredSuccess = 3;
-    private int currentSuccess = 0;
+    private static readonly KeyCode[] PossibleKeys =
+        { KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D };
 
-    private PlayerMovement playerMovement;
+    private List<KeyCode> sequence = new List<KeyCode>();
+    private int currentIndex;
+    private float timer;
 
-    void Start()
+    private GameObject currentOre;
+    private OreData currentOreData;
+
+    private void Start()
     {
-        playerMovement = GetComponent<PlayerMovement>();
         if (minigamePanel != null) minigamePanel.SetActive(false);
-        UpdateUI();
+        if (playerRb == null) playerRb = GetComponent<Rigidbody2D>();
     }
 
-    void Update()
+    // ---------------------------------------------------------------
+    // MiniGameInteract burayı çağırır
+    // ---------------------------------------------------------------
+    public void StartMinigame(GameObject oreObject, OreData oreData)
     {
-        if (!isPlayingMinigame)
-        {
-            if (nearMaden && currentOreCount < maxCapacity && Input.GetKeyDown(KeyCode.E) && activeOre != null)
-            {
-                StartMinigame(activeOre);
-            }
-            else if (nearTeslimat && currentOreCount > 0 && Input.GetKeyDown(KeyCode.E))
-            {
-                DeliverMaden();
-            }
-            else if (nearTeslimat && Input.GetKeyDown(KeyCode.Alpha1))
-            {
-                BuySpeedUpgrade();
-            }
-        }
-        else
-        {
-            gameTimer -= Time.deltaTime;
-            if (timerText != null) timerText.text = gameTimer.ToString("F1");
+        if (IsActive) return;
 
-            if (Input.GetKeyDown(KeyCode.W) && currentKey == "W") SuccessKey();
-            else if (Input.GetKeyDown(KeyCode.A) && currentKey == "A") SuccessKey();
-            else if (Input.GetKeyDown(KeyCode.S) && currentKey == "S") SuccessKey();
-            else if (Input.GetKeyDown(KeyCode.D) && currentKey == "D") SuccessKey();
+        currentOre = oreObject;
+        currentOreData = oreData;
 
-            if (gameTimer <= 0f)
-            {
-                FailMinigame();
-            }
-        }
-    }
+        sequence.Clear();
+        for (int i = 0; i < sequenceLength; i++)
+            sequence.Add(PossibleKeys[UnityEngine.Random.Range(0, PossibleKeys.Length)]);
 
-    void StartMinigame(OreData ore)
-    {
-        isPlayingMinigame = true;
-        currentSuccess = 0;
-        gameTimer = ore.timeLimit;
-        requiredSuccess = ore.requiredSuccess;
+        currentIndex = 0;
+        timer = timePerKey;
+        IsActive = true;
+
+        if (movementScript != null) movementScript.enabled = false;
+        if (playerRb != null) playerRb.linearVelocity = new Vector2(0f, playerRb.linearVelocity.y);
 
         if (minigamePanel != null) minigamePanel.SetActive(true);
-        SetNewRandomKey();
+        if (infoText != null) infoText.text = "Tuşlara sırayla bas!";
+        RefreshSequenceUI();
     }
 
-    void SetNewRandomKey()
+    private void Update()
     {
-        int randIndex = Random.Range(0, keys.Length);
-        currentKey = keys[randIndex];
-        if (keyText != null) keyText.text = currentKey;
-    }
+        if (!IsActive) return;
 
-    void SuccessKey()
-    {
-        currentSuccess++;
-        if (currentSuccess >= requiredSuccess)
+        // İptal
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            currentOreCount++;
-            if (activeOre != null)
-                currentOresScore += activeOre.scoreValue;
-
-            isPlayingMinigame = false;
-            if (minigamePanel != null) minigamePanel.SetActive(false);
-            
-            if (playerMovement != null)
-                playerMovement.SetOreCount(currentOreCount);
-
-            UpdateUI();
+            EndMinigame(false, "İptal edildi");
+            return;
         }
-        else
+
+        // Süre
+        timer -= Time.deltaTime;
+        if (timerBar != null) timerBar.fillAmount = Mathf.Clamp01(timer / timePerKey);
+
+        if (timer <= 0f)
         {
-            if (activeOre != null) gameTimer = activeOre.timeLimit;
-            SetNewRandomKey();
+            EndMinigame(false, "Süre doldu!");
+            return;
         }
-    }
 
-    void FailMinigame()
-    {
-        isPlayingMinigame = false;
-        if (minigamePanel != null) minigamePanel.SetActive(false);
-        if (statusText != null) statusText.text = "Kazı Başarısız! [E] ile tekrar dene.";
-    }
-
-    void DeliverMaden()
-    {
-        totalDeliveredScore += currentOresScore;
-        currentOreCount = 0;
-        currentOresScore = 0;
-
-        if (playerMovement != null)
-            playerMovement.SetOreCount(0);
-
-        UpdateUI();
-    }
-
-    void BuySpeedUpgrade()
-    {
-        if (totalDeliveredScore >= speedUpgradeCost)
+        // Tuş kontrolü (sadece W A S D dinlenir, E ile çakışma olmaz)
+        foreach (KeyCode key in PossibleKeys)
         {
-            totalDeliveredScore -= speedUpgradeCost;
-            if (playerMovement != null) playerMovement.baseSpeed += 1.5f;
-            if (statusText != null) statusText.text = "Hız Yükseltildi! ⚡";
-            UpdateUI();
-        }
-        else
-        {
-            if (statusText != null) statusText.text = $"Yetersiz Skor! Gerekli: {speedUpgradeCost}";
-        }
-    }
+            if (!Input.GetKeyDown(key)) continue;
 
-    void UpdateUI()
-    {
-        if (statusText == null) return;
+            if (key == sequence[currentIndex])
+            {
+                currentIndex++;
+                timer = timePerKey;
 
-        if (nearMaden && activeOre != null)
-        {
-            if (currentOreCount >= maxCapacity)
-                statusText.text = "Çanta Dolu! Gemiye götür.";
+                if (currentIndex >= sequence.Count)
+                {
+                    EndMinigame(true, "Maden toplandı!");
+                    return;
+                }
+                RefreshSequenceUI();
+            }
             else
-                statusText.text = $"{activeOre.rarity} Maden çıkar: [E] (Değer: {activeOre.scoreValue} Puan)";
-        }
-        else if (nearTeslimat)
-        {
-            statusText.text = $"Skor: {totalDeliveredScore} | Çantadaki Maden Değeri: {currentOresScore}\n[E] Madenleri Bırak | [1] Hız Artır ({speedUpgradeCost} Skor)";
-        }
-        else
-        {
-            statusText.text = $"Skor: {totalDeliveredScore} | Çanta: {currentOreCount}/{maxCapacity}";
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Maden"))
-        {
-            nearMaden = true;
-            activeOre = collision.GetComponent<OreData>();
-            UpdateUI();
-        }
-        else if (collision.CompareTag("Teslimat"))
-        {
-            nearTeslimat = true;
-            UpdateUI();
+            {
+                // Yanlış tuş: diziyi baştan başlat
+                currentIndex = 0;
+                timer = timePerKey;
+                if (infoText != null) infoText.text = "Yanlış tuş! Baştan başla.";
+                RefreshSequenceUI();
+            }
+            break; // aynı karede tek tuş işle
         }
     }
 
-    void OnTriggerExit2D(Collider2D collision)
+    private void RefreshSequenceUI()
     {
-        if (collision.CompareTag("Maden"))
+        if (sequenceText == null) return;
+
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        for (int i = 0; i < sequence.Count; i++)
         {
-            nearMaden = false;
-            activeOre = null;
-            UpdateUI();
+            string k = sequence[i].ToString();
+            if (i < currentIndex) sb.Append($"<color=#55FF55>{k}</color> ");
+            else if (i == currentIndex) sb.Append($"<color=#FFD400><size=130%>{k}</size></color> ");
+            else sb.Append($"<color=#AAAAAA>{k}</color> ");
         }
-        else if (collision.CompareTag("Teslimat"))
+        sequenceText.text = sb.ToString();
+    }
+
+    private void EndMinigame(bool success, string message)
+    {
+        IsActive = false;
+        if (infoText != null) infoText.text = message;
+
+        if (success)
         {
-            nearTeslimat = false;
-            UpdateUI();
+            ApplyOreReward();
+            if (currentOre != null) Destroy(currentOre);
         }
+
+        // Sonuç yazısı kısa süre görünsün, sonra panel kapansın
+        CancelInvoke(nameof(ClosePanel));
+        Invoke(nameof(ClosePanel), resultDisplayTime);
+
+        if (movementScript != null) movementScript.enabled = true;
+
+        currentOre = null;
+        currentOreData = null;
+    }
+
+    private void ClosePanel()
+    {
+        if (minigamePanel != null) minigamePanel.SetActive(false);
+    }
+
+    // ---------------------------------------------------------------
+    // Reflection ile oreCount / ağırlık güncelleme
+    // ---------------------------------------------------------------
+    private void ApplyOreReward()
+    {
+        if (statsScript == null)
+        {
+            Debug.LogWarning("MiningMinigame: statsScript atanmadı, reflection atlandı.");
+            return;
+        }
+
+        int oreAmount = currentOreData != null ? currentOreData.oreAmount : 1;
+        float oreWeight = currentOreData != null ? currentOreData.weight : 0f;
+
+        AddToMember(statsScript, oreCountMemberName, oreAmount);
+        if (oreWeight != 0f) AddToMember(statsScript, weightMemberName, oreWeight);
+    }
+
+    private static void AddToMember(object target, string memberName, float amount)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        Type type = target.GetType();
+
+        FieldInfo field = type.GetField(memberName, flags);
+        if (field != null)
+        {
+            object current = field.GetValue(target);
+            field.SetValue(target, Convert.ChangeType(Convert.ToSingle(current) + amount, field.FieldType));
+            return;
+        }
+
+        PropertyInfo prop = type.GetProperty(memberName, flags);
+        if (prop != null && prop.CanRead && prop.CanWrite)
+        {
+            object current = prop.GetValue(target);
+            prop.SetValue(target, Convert.ChangeType(Convert.ToSingle(current) + amount, prop.PropertyType));
+            return;
+        }
+
+        Debug.LogWarning($"MiningMinigame: '{memberName}' adlı alan/özellik {type.Name} içinde bulunamadı.");
     }
 }

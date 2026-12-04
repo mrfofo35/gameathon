@@ -1,13 +1,18 @@
 using UnityEngine;
 
-public enum OreRarity { Normal, Altin, Elmas }
+public enum OreRarity
+{
+    Normal,
+    Uncommon,
+    Rare,
+    Epic,
+    Legendary
+}
 
 public class OreData : MonoBehaviour
 {
+    public string oreName = "Maden";
     public OreRarity rarity = OreRarity.Normal;
-    
-    [Header("Maden Özellikleri")]
-    public int scoreValue = 1;      // Teslim edildiğinde vereceği skor
-    public int requiredSuccess = 3; // QTE için gereken tuş sayısı
-    public float timeLimit = 3f;    // QTE süresi
+    public int oreAmount = 1;
+    public float weight = 1f;
 }
