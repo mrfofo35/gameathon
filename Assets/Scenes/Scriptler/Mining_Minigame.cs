@@ -1,202 +1,202 @@
-using System.Collections.Generic;
 using UnityEngine;
-using TMPro; // Ekrana yazı yazdırmak için (TextMeshPro)
+using TMPro;
 
 public class MiningMinigame : MonoBehaviour
 {
-    [Header("UI Bağlantıları")]
-    public GameObject minigamePanel;   // Tuşların görüneceği arka plan paneli
-    public TextMeshProUGUI keyText;    // İstenen tuşları gösteren yazı
-    public TextMeshProUGUI timerText;  // Kalan süreyi gösteren yazı
-    public TextMeshProUGUI statusText; // "E'ye bas", "Maden Taşınıyor" gibi durum yazıları
+    [Header("UI Referansları")]
+    public GameObject minigamePanel;
+    public TextMeshProUGUI keyText;
+    public TextMeshProUGUI timerText;
+    public TextMeshProUGUI statusText;
 
-    [Header("Zorluk Ayarları")]
-    public int baslangicTusSayisi = 3;
-    public float baslangicSuresi = 4f;
+    [Header("Envanter ve Skor Ayarları")]
+    public int maxCapacity = 3;
+    private int currentOresScore = 0; // Çantadaki madenlerin toplam puan değeri
+    private int currentOreCount = 0;   // Çantadaki toplam maden adedi
+    private int totalDeliveredScore = 0;
 
-    private int suankiTusSayisi;
-    private float suankiSure;
-    private float kalanSure;
+    [Header("Upgrade Maliyetleri")]
+    public int speedUpgradeCost = 5;
 
-    private List<KeyCode> hedefTuslar = new List<KeyCode>();
-    private int suankiIndex = 0;
+    private bool nearMaden = false;
+    private bool nearTeslimat = false;
+    private bool isPlayingMinigame = false;
 
-    private bool minigameAktif = false;
-    private bool madenTasiyor = false;
-    private bool madenAlaninda = false;
-    private bool teslimatAlaninda = false;
+    private OreData activeOre; // Şu an kazılmakta olan maden
 
-    private GameObject yakindakiMaden;
+    private string[] keys = { "W", "A", "S", "D" };
+    private string currentKey = "";
+    private float gameTimer = 3f;
+    private int requiredSuccess = 3;
+    private int currentSuccess = 0;
+
     private PlayerMovement playerMovement;
-
-    // Kullanılacak tuş havuzu
-    private KeyCode[] tusHavuzu = { KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D };
 
     void Start()
     {
         playerMovement = GetComponent<PlayerMovement>();
-        suankiTusSayisi = baslangicTusSayisi;
-        suankiSure = baslangicSuresi;
-
         if (minigamePanel != null) minigamePanel.SetActive(false);
-        if (statusText != null) statusText.text = "Maden ara...";
+        UpdateUI();
     }
 
     void Update()
     {
-        // 1. Etkileşim Kontrolleri (E Tuşu)
-        if (!minigameAktif && Input.GetKeyDown(KeyCode.E))
+        if (!isPlayingMinigame)
         {
-            if (madenAlaninda && !madenTasiyor && yakindakiMaden != null)
+            if (nearMaden && currentOreCount < maxCapacity && Input.GetKeyDown(KeyCode.E) && activeOre != null)
             {
-                MinigameBaslat();
+                StartMinigame(activeOre);
             }
-            else if (teslimatAlaninda && madenTasiyor)
+            else if (nearTeslimat && currentOreCount > 0 && Input.GetKeyDown(KeyCode.E))
             {
-                MadeniTeslimEt();
+                DeliverMaden();
+            }
+            else if (nearTeslimat && Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                BuySpeedUpgrade();
             }
         }
-
-        // 2. Minigame Aktifken Çalışan Kısım
-        if (minigameAktif)
+        else
         {
-            kalanSure -= Time.deltaTime;
-            if (timerText != null) timerText.text = "Süre: " + kalanSure.ToString("F1");
+            gameTimer -= Time.deltaTime;
+            if (timerText != null) timerText.text = gameTimer.ToString("F1");
 
-            if (kalanSure <= 0f)
+            if (Input.GetKeyDown(KeyCode.W) && currentKey == "W") SuccessKey();
+            else if (Input.GetKeyDown(KeyCode.A) && currentKey == "A") SuccessKey();
+            else if (Input.GetKeyDown(KeyCode.S) && currentKey == "S") SuccessKey();
+            else if (Input.GetKeyDown(KeyCode.D) && currentKey == "D") SuccessKey();
+
+            if (gameTimer <= 0f)
             {
-                MinigameKaybet("Süre bitti! Kırılgan maden parçalandı.");
-                return;
-            }
-
-            // Sadece W, A, S, D tuşlarından birine basıldıysa kontrol et
-            foreach (KeyCode tus in tusHavuzu)
-            {
-                if (Input.GetKeyDown(tus))
-                {
-                    if (tus == hedefTuslar[suankiIndex])
-                    {
-                        // Doğru tuş!
-                        suankiIndex++;
-                        EkraniGuncelle();
-
-                        if (suankiIndex >= hedefTuslar.Count)
-                        {
-                            MinigameKazan();
-                        }
-                    }
-                    else
-                    {
-                        // Yanlış tuş!
-                        MinigameKaybet("Yanlış tuşa bastın! Maden kırıldı.");
-                    }
-                    break;
-                }
+                FailMinigame();
             }
         }
     }
 
-    void MinigameBaslat()
+    void StartMinigame(OreData ore)
     {
-        minigameAktif = true;
-        suankiIndex = 0;
-        kalanSure = suankiSure;
-        hedefTuslar.Clear();
-
-        // Rastgele tuş dizisi oluştur
-        for (int i = 0; i < suankiTusSayisi; i++)
-        {
-            KeyCode rastgeleTus = tusHavuzu[Random.Range(0, tusHavuzu.Length)];
-            hedefTuslar.Add(rastgeleTus);
-        }
-
-        // Minigame sırasında karakter hareket etmesin
-        if (playerMovement != null) playerMovement.enabled = false;
+        isPlayingMinigame = true;
+        currentSuccess = 0;
+        gameTimer = ore.timeLimit;
+        requiredSuccess = ore.requiredSuccess;
 
         if (minigamePanel != null) minigamePanel.SetActive(true);
-        if (statusText != null) statusText.text = "Dikkatli ol, sırayla bas!";
-        EkraniGuncelle();
+        SetNewRandomKey();
     }
 
-    void EkraniGuncelle()
+    void SetNewRandomKey()
     {
-        if (keyText == null) return;
+        int randIndex = Random.Range(0, keys.Length);
+        currentKey = keys[randIndex];
+        if (keyText != null) keyText.text = currentKey;
+    }
 
-        string metin = "";
-        for (int i = 0; i < hedefTuslar.Count; i++)
+    void SuccessKey()
+    {
+        currentSuccess++;
+        if (currentSuccess >= requiredSuccess)
         {
-            if (i < suankiIndex)
-                metin += "<color=green>[OK]</color> "; // Basılan tuşlar yeşil olur
-            else if (i == suankiIndex)
-                metin += "<color=yellow>[" + hedefTuslar[i] + "]</color> "; // Sıradaki tuş sarı
+            currentOreCount++;
+            if (activeOre != null)
+                currentOresScore += activeOre.scoreValue;
+
+            isPlayingMinigame = false;
+            if (minigamePanel != null) minigamePanel.SetActive(false);
+            
+            if (playerMovement != null)
+                playerMovement.SetOreCount(currentOreCount);
+
+            UpdateUI();
+        }
+        else
+        {
+            if (activeOre != null) gameTimer = activeOre.timeLimit;
+            SetNewRandomKey();
+        }
+    }
+
+    void FailMinigame()
+    {
+        isPlayingMinigame = false;
+        if (minigamePanel != null) minigamePanel.SetActive(false);
+        if (statusText != null) statusText.text = "Kazı Başarısız! [E] ile tekrar dene.";
+    }
+
+    void DeliverMaden()
+    {
+        totalDeliveredScore += currentOresScore;
+        currentOreCount = 0;
+        currentOresScore = 0;
+
+        if (playerMovement != null)
+            playerMovement.SetOreCount(0);
+
+        UpdateUI();
+    }
+
+    void BuySpeedUpgrade()
+    {
+        if (totalDeliveredScore >= speedUpgradeCost)
+        {
+            totalDeliveredScore -= speedUpgradeCost;
+            if (playerMovement != null) playerMovement.baseSpeed += 1.5f;
+            if (statusText != null) statusText.text = "Hız Yükseltildi! ⚡";
+            UpdateUI();
+        }
+        else
+        {
+            if (statusText != null) statusText.text = $"Yetersiz Skor! Gerekli: {speedUpgradeCost}";
+        }
+    }
+
+    void UpdateUI()
+    {
+        if (statusText == null) return;
+
+        if (nearMaden && activeOre != null)
+        {
+            if (currentOreCount >= maxCapacity)
+                statusText.text = "Çanta Dolu! Gemiye götür.";
             else
-                metin += "[" + hedefTuslar[i] + "] ";
+                statusText.text = $"{activeOre.rarity} Maden çıkar: [E] (Değer: {activeOre.scoreValue} Puan)";
         }
-        keyText.text = metin;
-    }
-
-    void MinigameKazan()
-    {
-        minigameAktif = false;
-        madenTasiyor = true;
-
-        if (minigamePanel != null) minigamePanel.SetActive(false);
-        if (playerMovement != null) playerMovement.enabled = true;
-        if (statusText != null) statusText.text = "Maden alındı! Gemiye (Konteynere) götür [E]";
-
-        // Toplanan madeni sahneden gizle (veya yok et)
-        if (yakindakiMaden != null) yakindakiMaden.SetActive(false);
-    }
-
-    void MinigameKaybet(string sebep)
-    {
-        minigameAktif = false;
-        if (minigamePanel != null) minigamePanel.SetActive(false);
-        if (playerMovement != null) playerMovement.enabled = true;
-        if (statusText != null) statusText.text = sebep + " Tekrar dene [E]";
-    }
-
-    void MadeniTeslimEt()
-    {
-        madenTasiyor = false;
-        
-        // Zorluğu bir tık artır (Bir sonraki madende +1 tuş ve biraz daha az süre)
-        suankiTusSayisi++;
-        suankiSure = Mathf.Max(1.5f, suankiSure - 0.2f);
-
-        if (statusText != null) statusText.text = "Teslim edildi! Yeni maden ara. (Zorluk arttı!)";
-    }
-
-    // --- ALAN TETİKLEYİCİLERİ (TRIGGER) ---
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Maden"))
+        else if (nearTeslimat)
         {
-            madenAlaninda = true;
-            yakindakiMaden = other.gameObject;
-            if (!madenTasiyor && statusText != null)
-                statusText.text = "Madeni çıkarmak için [E] bas";
+            statusText.text = $"Skor: {totalDeliveredScore} | Çantadaki Maden Değeri: {currentOresScore}\n[E] Madenleri Bırak | [1] Hız Artır ({speedUpgradeCost} Skor)";
         }
-        else if (other.CompareTag("Teslimat"))
+        else
         {
-            teslimatAlaninda = true;
-            if (madenTasiyor && statusText != null)
-                statusText.text = "Madeni bırakmak için [E] bas";
+            statusText.text = $"Skor: {totalDeliveredScore} | Çanta: {currentOreCount}/{maxCapacity}";
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if (other.CompareTag("Maden"))
+        if (collision.CompareTag("Maden"))
         {
-            madenAlaninda = false;
-            yakindakiMaden = null;
-            if (!madenTasiyor && !minigameAktif && statusText != null)
-                statusText.text = "Maden ara...";
+            nearMaden = true;
+            activeOre = collision.GetComponent<OreData>();
+            UpdateUI();
         }
-        else if (other.CompareTag("Teslimat"))
+        else if (collision.CompareTag("Teslimat"))
         {
-            teslimatAlaninda = false;
+            nearTeslimat = true;
+            UpdateUI();
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Maden"))
+        {
+            nearMaden = false;
+            activeOre = null;
+            UpdateUI();
+        }
+        else if (collision.CompareTag("Teslimat"))
+        {
+            nearTeslimat = false;
+            UpdateUI();
         }
     }
 }
