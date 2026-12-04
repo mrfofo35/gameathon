@@ -11,12 +11,14 @@ public class HeroMovement : MonoBehaviour
 
     Rigidbody2D rb;
     SpriteRenderer sr;
+    Animator anim; // EKLENDİ
     bool isGrounded;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>(); // EKLENDİ
         rb.freezeRotation = true;
     }
 
@@ -49,6 +51,9 @@ public class HeroMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
         }
+
+        if (anim != null) anim.SetBool("yuruyor", x != 0); // EKLENDİ
+        if (anim != null) anim.SetBool("havada", !isGrounded);
     }
 
     void OnCollisionEnter2D(Collision2D col) { CheckGround(col); }
