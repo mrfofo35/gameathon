@@ -1151,7 +1151,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -117, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &615934156
@@ -2326,6 +2326,13 @@ MonoBehaviour:
   sortingOrder: 100
   fadeInDuration: 0.6
   fadeOutDuration: 0.3
+  toolObjesi: {fileID: 0}
+  toolSprite: {fileID: 0}
+  kazmaAnimasyonu: {fileID: 7400000, guid: 83df2040e61b9834db33c369d76785bc, type: 2}
+  kazmaParametresi: kaziyor
+  triggerOlarakCalistir: 0
+  minigameBitinceDurdur: 1
+  kazmaSuresi: 1
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -2387,6 +2394,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QTEMining
   tusSuresi: 1.5
   gerekenBasimSayisi: 5
+  toplamSureAktif: 1
+  toplamMiniGameSuresi: 8
+  etkilesimScripti: {fileID: 0}
   qteCanvas: {fileID: 1984313102}
   tusYazisi: {fileID: 1477754796}
   sureYazisi: {fileID: 1852550110}
@@ -5321,7 +5331,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroMovement
   speed: 15
+  runSpeed: 10
   jumpForce: 10
+  oreTutuyor: 0
 --- !u!95 &1740526609
 Animator:
   serializedVersion: 7
@@ -5498,6 +5510,10 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   invincibleTime: 0.5
+  enableTestKeys: 1
+  damageKey: 104
+  healKey: 106
+  testAmount: 20
 --- !u!1 &1779354785
 GameObject:
   m_ObjectHideFlags: 0
