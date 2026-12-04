@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Mine
+  - Maden
+  - Teslimat
   layers:
   - Default
   - TransparentFX
