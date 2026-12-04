@@ -285,12 +285,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 364875582}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d12f48a4442fad5489eb3133f82aa81f, type: 3}
+  m_Script: {fileID: 11500000, guid: ac5f7c59c0510d4478c47ed29daca376, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MagaraGirisi
-  gidilecekSahneAdi: MagaraSahnesi
-  sahneDegistir: 1
-  iceridekiSpawnNoktasi: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::SahneGecisi
+  sahneAdi: MagaraIci
+  sure: 1
 --- !u!1 &1098405463
 GameObject:
   m_ObjectHideFlags: 0
