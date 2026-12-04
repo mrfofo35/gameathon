@@ -131,7 +131,8 @@ GameObject:
   - component: {fileID: 385015133}
   - component: {fileID: 385015132}
   - component: {fileID: 385015131}
-  - component: {fileID: 385015135}
+  - component: {fileID: 385015136}
+  - component: {fileID: 385015137}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -263,7 +264,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &385015135
+--- !u!114 &385015136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385015130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bee1a603d7fe004ea25be8ecdc3b205, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  speed: 5
+  jumpForce: 6
+--- !u!70 &385015137
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
