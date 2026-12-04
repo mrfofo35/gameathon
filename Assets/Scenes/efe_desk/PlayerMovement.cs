@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Zıplama toleransı")]
     public float coyoteTime = 0.12f;   // platformdan düştükten sonra zıplayabilme süresi
-    public float jumpBufferTime = 0.12f; // yere değmeden önce basılan Space'in hatırlanma süresi
+    public float jumpBufferTime = 0.12f; // yere değmeden önce basılan zıplama tuşunun hatırlanma süresi
 
     Rigidbody2D rb;
     Animator anim;
@@ -27,11 +27,12 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // A-D ve Sol-Sağ ok tuşlarını otomatik algılar
         float x = Input.GetAxisRaw("Horizontal");
 
         rb.linearVelocity = new Vector2(x * speed, rb.linearVelocity.y);
 
-        // havadayken yurume animasyonu olmasın cok cirkin bilmym
+        // havadayken yürüme animasyonu olmasın
         anim.SetBool("IsWalking", x != 0 && isGrounded);
         anim.SetBool("IsGrounded", isGrounded);
 
@@ -44,8 +45,8 @@ public class PlayerMovement : MonoBehaviour
         else
             coyoteCounter -= Time.deltaTime;
 
-        // Space'e basılınca sayaç dolar, sonra azalır
-        if (Input.GetButtonDown("Jump"))
+        // Space, W veya Yukarı Ok tuşuna basılınca zıplama buffer'ı dolar
+        if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
             jumpBufferCounter = jumpBufferTime;
         else
             jumpBufferCounter -= Time.deltaTime;
@@ -60,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // altta yer varsa degmek icin
+    // altta yer varsa değmek için
     void OnCollisionEnter2D(Collision2D col) { CheckGround(col); }
     void OnCollisionStay2D(Collision2D col) { CheckGround(col); }
     void OnCollisionExit2D(Collision2D col) { isGrounded = false; }
