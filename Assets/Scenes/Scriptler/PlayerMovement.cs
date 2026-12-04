@@ -56,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
-            jumpBufferCounter = 0f;a
+            jumpBufferCounter = 0f;
             coyoteCounter = 0f;
         }
     }
