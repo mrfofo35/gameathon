@@ -1088,11 +1088,16 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
 <<<<<<< HEAD
+<<<<<<< HEAD
   m_LocalPosition: {x: -0.93, y: -3.37, z: 0}
 =======
   m_LocalPosition: {x: 9.83, y: -2.51, z: 0}
 >>>>>>> ef52e132f03352e2e18babe904cc3ae45bb866b2
   m_LocalScale: {x: 1, y: 1, z: 1}
+=======
+  m_LocalPosition: {x: 11.16, y: -1.54, z: 0}
+  m_LocalScale: {x: 3, y: 5, z: 1}
+>>>>>>> 3fdc628ba77a3173831d1962a7bb5b07e6242117
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
