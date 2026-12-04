@@ -289,7 +289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SahneGecisi
   sahneAdi: MagaraIci
-  sure: 0.1
+  sure: 1
 --- !u!1 &1098405463
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,7 +401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13d6f1755ef1b9d47bc81d79f9d6c20b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroMovement
-  speed: 8
+  speed: 12
   jumpForce: 10
 --- !u!95 &1533477824
 Animator:
@@ -477,7 +477,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 3
+  m_GravityScale: 5
   m_Material: {fileID: 6200000, guid: 3b6bff3745fbd5348bee06a9fca9bbd1, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -558,7 +558,7 @@ Transform:
   m_GameObject: {fileID: 1533477822}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.7, y: 1.4474, z: 0}
+  m_LocalPosition: {x: -3.7024, y: 1.4474, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
