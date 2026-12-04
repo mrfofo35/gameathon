@@ -10,7 +10,12 @@ public class HeroMovement : MonoBehaviour
     public float runSpeed = 10f;
     public float jumpForce = 11f;
 
-    [HideInInspector] public bool oreTutuyor = false; // EKLENDİ: Maden elindeyken true olur
+    private static bool _oreTutuyor;
+    public bool oreTutuyor
+    {
+        get => _oreTutuyor;
+        set => _oreTutuyor = value;
+    }
 
     Rigidbody2D rb;
     SpriteRenderer sr;
@@ -24,7 +29,12 @@ public class HeroMovement : MonoBehaviour
         anim = GetComponent<Animator>();
         rb.freezeRotation = true;
     }
-
+    void Start()
+    {
+        Debug.Log("Sahne: " + gameObject.scene.name + " | oreTutuyor: " + oreTutuyor);
+        if (anim != null)
+            anim.SetBool("oreTutuyor", oreTutuyor);
+    }
     void Update()
     {
         float x = 0f;
