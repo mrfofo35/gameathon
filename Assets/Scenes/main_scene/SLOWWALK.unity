@@ -892,7 +892,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -1075,7 +1075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74d17f557a5e6e248a9cfba0b47209be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MentalBarUI
-  player: {fileID: 0}
+  player: {fileID: 1533477831}
   fillBar: {fileID: 1307104946}
   damageBar: {fileID: 1210486061}
   normalFill: {fileID: 755910578980770796, guid: a7965a438c943b745b0928734e7d66fa, type: 3}
@@ -1118,7 +1118,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -331, y: -84}
+  m_AnchoredPosition: {x: -280, y: -79.2}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &810599069
@@ -1851,7 +1851,7 @@ GameObject:
   - component: {fileID: 1533477826}
   - component: {fileID: 1533477825}
   - component: {fileID: 1533477824}
-  - component: {fileID: 1533477829}
+  - component: {fileID: 1533477831}
   - component: {fileID: 1533477830}
   - component: {fileID: 1533477823}
   m_Layer: 0
@@ -2037,45 +2037,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1533477829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1533477822}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bca57b9577c832842b888943783cd043, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 100
-  currentHealth: 0
-  invincibleTime: 0.5
-  showDamageNumbers: 1
-  knockbackHorizontal: 7
-  knockbackUp: 4
-  hitStunTime: 0.25
-  disableWhileStunned: []
-  shakeCamera: 1
-  redScreenFlash: 1
-  squashOnHit: 1
-  heartsOnHeal: 1
-  regenHearts: 1
-  regenHeartInterval: 1.2
-  enableRegen: 1
-  regenDelay: 5
-  regenPerSecond: 5
-  regenRampTime: 2
-  reloadSceneOnDeath: 1
-  reloadDelay: 2
-  onDeath:
-    m_PersistentCalls:
-      m_Calls: []
-  enableTestKeys: 1
-  damageKey: 104
-  healKey: 106
-  testAmount: 20
 --- !u!114 &1533477830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2107,6 +2068,24 @@ MonoBehaviour:
   hitStopTime: 0.05
   critHitStopTime: 0.11
   lifeStealPercent: 0
+--- !u!114 &1533477831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533477822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a491d4ff64811b743adb53382eb928dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMental
+  maxMental: 100
+  currentMental: 100
+  toplamTeslimatHedefi: 4
+  slowWalkAktif: 0
+  slowWalkDususHizi: 8
+  erimeHizi: 18
 --- !u!1 &1589977746
 GameObject:
   m_ObjectHideFlags: 0

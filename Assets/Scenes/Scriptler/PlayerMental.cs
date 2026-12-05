@@ -8,50 +8,78 @@ public class PlayerMental : MonoBehaviour
     public float currentMental = 100f;
     public int toplamTeslimatHedefi = 4;
 
+    [Header("SlowWalk / Kafayı Yeme Modu")]
+    [Tooltip("SlowWalk sahnesinde işaretlersen mental sürekli yavaşça erir")]
+    public bool slowWalkAktif = false;
+    public float slowWalkDususHizi = 8f;
+
     [Header("Yavaş Azalma Hızı")]
-    [Tooltip("Teslimat yapıldığında mentalin hedefe doğru ne kadar yavaş eriyeceği")]
-    public float erimeHizi = 15f;
+    public float erimeHizi = 18f;
 
     public event Action<float, float> OnMentalChanged;
 
     public float MentalOrani => Mathf.Clamp01(currentMental / maxMental);
     public float Normalized => MentalOrani;
 
-    private int sonBilinenTeslimat = -1;
+    private static int animasyonuOynatilanTeslimat = 0;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic()
+    {
+        animasyonuOynatilanTeslimat = 0;
+    }
+
     private float hedefMental;
     private bool breakdownTetiklendi = false;
 
     void Start()
     {
-        // Sahne başlarken mevcut teslimat sayısına göre mentali ayarla
-        int mevcutTeslimat = Mathf.Clamp(MadenSayaci.teslimEdilen, 0, toplamTeslimatHedefi);
-        sonBilinenTeslimat = mevcutTeslimat;
+        if (slowWalkAktif)
+        {
+            // SlowWalk sahnesinde mevcut mentalden (veya full/düşük seviyeden) sürekli erimeye başla
+            hedefMental = 0f;
+        }
+        else
+        {
+            int baslangicTeslimat = Mathf.Clamp(animasyonuOynatilanTeslimat, 0, toplamTeslimatHedefi);
+            currentMental = HesaplaHedefMental(baslangicTeslimat);
 
-        hedefMental = HesaplaHedefMental(mevcutTeslimat);
-        currentMental = hedefMental;
+            int guncelTeslimat = Mathf.Clamp(MadenSayaci.teslimEdilen, 0, toplamTeslimatHedefi);
+            hedefMental = HesaplaHedefMental(guncelTeslimat);
+            animasyonuOynatilanTeslimat = guncelTeslimat;
+        }
 
         OnMentalChanged?.Invoke(currentMental, maxMental);
     }
 
     void Update()
     {
-        // MadenSayaci.teslimEdilen arttığı an yeni hedefi belirle
-        int guncelTeslimat = Mathf.Clamp(MadenSayaci.teslimEdilen, 0, toplamTeslimatHedefi);
-        if (guncelTeslimat != sonBilinenTeslimat)
+        if (slowWalkAktif)
         {
-            sonBilinenTeslimat = guncelTeslimat;
-            hedefMental = HesaplaHedefMental(guncelTeslimat);
+            // SlowWalk sahnesinde yürürken mental sürekli sıfıra doğru erir
+            if (currentMental > 0f)
+            {
+                currentMental = Mathf.MoveTowards(currentMental, 0f, slowWalkDususHizi * Time.deltaTime);
+                OnMentalChanged?.Invoke(currentMental, maxMental);
+            }
+        }
+        else
+        {
+            int guncelTeslimat = Mathf.Clamp(MadenSayaci.teslimEdilen, 0, toplamTeslimatHedefi);
+            if (guncelTeslimat != animasyonuOynatilanTeslimat)
+            {
+                animasyonuOynatilanTeslimat = guncelTeslimat;
+                hedefMental = HesaplaHedefMental(guncelTeslimat);
+            }
+
+            if (!Mathf.Approximately(currentMental, hedefMental))
+            {
+                currentMental = Mathf.MoveTowards(currentMental, hedefMental, erimeHizi * Time.deltaTime);
+                OnMentalChanged?.Invoke(currentMental, maxMental);
+            }
         }
 
-        // Mevcut mentali hedef mentale doğru yavaş yavaş azalt
-        if (!Mathf.Approximately(currentMental, hedefMental))
-        {
-            currentMental = Mathf.MoveTowards(currentMental, hedefMental, erimeHizi * Time.deltaTime);
-            OnMentalChanged?.Invoke(currentMental, maxMental);
-        }
-
-        // 4. teslimat tamamlanıp mental 0'a indiğinde çöküşü tetikle
-        if (guncelTeslimat >= toplamTeslimatHedefi && currentMental <= 0.01f && !breakdownTetiklendi)
+        if (currentMental <= 0.01f && !breakdownTetiklendi)
         {
             currentMental = 0f;
             breakdownTetiklendi = true;
@@ -65,10 +93,11 @@ public class PlayerMental : MonoBehaviour
         return Mathf.Clamp(maxMental * oran, 0f, maxMental);
     }
 
-    // Dışarıdan anlık zarar vermek isteyen scriptler (MentalHazard vb.) için
     public void LoseMental(float miktar)
     {
         hedefMental = Mathf.Clamp(hedefMental - miktar, 0f, maxMental);
+        if (slowWalkAktif)
+            currentMental = Mathf.Clamp(currentMental - miktar, 0f, maxMental);
     }
 
     public void MentalArtir(float miktar)
@@ -78,7 +107,6 @@ public class PlayerMental : MonoBehaviour
 
     public void TriggerBreakdown()
     {
-        Debug.Log("4. Maden teslim edildi, mental tamamen tükendi!");
-        // Karakterin çöküş animasyonu veya bitiş sahnesi buraya gelecek
+        Debug.Log("Mental tamamen tükendi!");
     }
 }

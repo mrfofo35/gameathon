@@ -681,7 +681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -1134,8 +1134,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1200, y: 50}
+  m_AnchoredPosition: {x: 263, y: -0.0000033379}
+  m_SizeDelta: {x: 1200, y: 48.2065}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1310383436
 MonoBehaviour:
@@ -1472,10 +1472,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMental
   maxMental: 100
-  breakdownDamage: 50
-  minAttackMultiplier: 0.35
-  maxHitFractionWhenBroken: 0.34
-  darknessOnBreakdown: 1
+  currentMental: 100
+  toplamTeslimatHedefi: 4
+  slowWalkAktif: 0
+  slowWalkDususHizi: 8
+  erimeHizi: 18
 --- !u!1 &1545962276
 GameObject:
   m_ObjectHideFlags: 0
