@@ -1320,7 +1320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroMovement
   speed: 12
-  runSpeed: 50
+  runSpeed: 16
   jumpForce: 10
 --- !u!95 &1533477824
 Animator:
@@ -1527,6 +1527,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMental
   maxMental: 100
+  breakdownDamage: 50
+  minAttackMultiplier: 0.35
+  maxHitFractionWhenBroken: 0.34
+  darknessOnBreakdown: 1
 --- !u!1 &1562041650
 GameObject:
   m_ObjectHideFlags: 0

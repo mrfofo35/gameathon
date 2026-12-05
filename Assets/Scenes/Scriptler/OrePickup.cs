@@ -65,9 +65,7 @@ public class OrePickup : MonoBehaviour
 
         UpdateUI();
 
-        // 3. maden: mental çöküşü (sadece bir kez çalışır)
-        if (mental != null && collectedOres.Count >= breakdownAtOreCount)
-            mental.TriggerBreakdown();
+       
     }
 
     void UpdateHeroOreCount(int count)

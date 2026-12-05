@@ -1,59 +1,64 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Canvas altındaki MentalBar objesine ekle.
 public class MentalBarUI : MonoBehaviour
 {
     [Header("Bağlantılar")]
-    public PlayerMental player;      // hero objesi
-    public Image fillBar;            // MentalBar/FillBar
-    public Image damageBar;          // MentalBar/DamageBar (fill'in arkasında olmalı)
+    public PlayerMental player;
+    public Image fillBar;
+    public Image damageBar;
 
     [Header("Sprite'lar")]
-    public Sprite normalFill;        // MentalBar_Fill
-    public Sprite lowFill;           // MentalBar_Fill_Low
-    [Range(0f, 1f)] public float lowThreshold = 0.3f;
+    public Sprite normalFill;
+    public Sprite lowFill;
+    [Range(0f, 1f)]
+    public float lowThreshold = 0.3f;
 
     [Header("Animasyon")]
-    public float fillSpeed = 8f;         // ana bar hızı
-    public float damageDelay = 0.5f;     // iz barı beklemesi
-    public float damageSpeed = 0.6f;     // iz barı kayma hızı (saniyede fillAmount)
+    public float fillSpeed = 10f;
+    public float damageDelay = 0.4f;
+    public float damageSpeed = 0.5f;
 
-    float target = 1f;
-    float delayTimer;
+    private float damageTimer;
 
-    void OnEnable()
+    void Start()
     {
-        if (player != null) player.OnMentalChanged += Handle;
-    }
-
-    void OnDisable()
-    {
-        if (player != null) player.OnMentalChanged -= Handle;
-    }
-
-    void Handle(float current, float max)
-    {
-        float newTarget = current / max;
-        if (newTarget < target) delayTimer = damageDelay; // düşüş -> iz barı biraz beklesin
-        target = newTarget;
-
-        fillBar.sprite = target <= lowThreshold ? lowFill : normalFill;
+        if (player != null && fillBar != null)
+        {
+            fillBar.fillAmount = player.MentalOrani;
+            if (damageBar != null) damageBar.fillAmount = player.MentalOrani;
+        }
     }
 
     void Update()
     {
-        fillBar.fillAmount = Mathf.Lerp(fillBar.fillAmount, target, Time.deltaTime * fillSpeed);
+        if (player == null || fillBar == null) return;
 
-        if (damageBar.fillAmount > target)
+        float hedefOran = player.MentalOrani;
+
+        // Barı doğrudan PlayerMental oranına senkronize et
+        fillBar.fillAmount = Mathf.MoveTowards(fillBar.fillAmount, hedefOran, Time.deltaTime * fillSpeed);
+
+        if (damageBar != null)
         {
-            delayTimer -= Time.deltaTime;
-            if (delayTimer <= 0f)
-                damageBar.fillAmount = Mathf.MoveTowards(damageBar.fillAmount, target, damageSpeed * Time.deltaTime);
+            if (damageBar.fillAmount > fillBar.fillAmount)
+            {
+                damageTimer += Time.deltaTime;
+                if (damageTimer >= damageDelay)
+                {
+                    damageBar.fillAmount = Mathf.MoveTowards(damageBar.fillAmount, fillBar.fillAmount, Time.deltaTime * damageSpeed);
+                }
+            }
+            else
+            {
+                damageBar.fillAmount = fillBar.fillAmount;
+                damageTimer = 0f;
+            }
         }
-        else
+
+        if (normalFill != null && lowFill != null)
         {
-            damageBar.fillAmount = target; // iyileşmede iz barı da yukarı çıksın
+            fillBar.sprite = (hedefOran <= lowThreshold) ? lowFill : normalFill;
         }
     }
 }

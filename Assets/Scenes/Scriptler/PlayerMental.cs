@@ -1,66 +1,84 @@
-using System;
 using UnityEngine;
+using System;
 
-/// <summary>
-/// hero'ya eklenir. Mental sağlığı tutar. 3. madende TriggerBreakdown() ile "çöküş" başlar:
-/// mental düşer, ekran kararır, saldırı gücü azalır. Değerler sahneler arası PlayerSession'da saklanır.
-/// </summary>
 public class PlayerMental : MonoBehaviour
 {
+    [Header("Mental Ayarları")]
     public float maxMental = 100f;
+    public float currentMental = 100f;
+    public int toplamTeslimatHedefi = 4;
 
-    [Header("Çöküş")]
-    public float breakdownDamage = 50f;                       // Çöküşte düşecek mental
-    [Range(0.05f, 1f)] public float minAttackMultiplier = 0.35f;  // Mental 0 iken saldırı çarpanı
-    [Range(0.1f, 1f)] public float maxHitFractionWhenBroken = 0.34f; // Tek vuruş düşmanın canının en fazla bu kadarını alır (tek atamazsın)
-    public bool darknessOnBreakdown = true;
+    [Header("Yavaş Azalma Hızı")]
+    [Tooltip("Teslimat yapıldığında mentalin hedefe doğru ne kadar yavaş eriyeceği")]
+    public float erimeHizi = 15f;
 
-    public float CurrentMental { get; private set; }
-    public bool IsBroken { get; private set; }
-    public float Normalized => maxMental > 0f ? CurrentMental / maxMental : 0f;
-
-    // Çöküş yaşandıysa saldırı gücü mentalle birlikte düşer
-    public float AttackMultiplier => IsBroken ? Mathf.Lerp(minAttackMultiplier, 1f, Normalized) : 1f;
-
-    // UI bu event'i dinler: (şimdiki, maksimum)
     public event Action<float, float> OnMentalChanged;
 
-    const string KeyMental = "mental";
-    const string KeyBroken = "mentalBroken";
+    public float MentalOrani => Mathf.Clamp01(currentMental / maxMental);
+    public float Normalized => MentalOrani;
 
-    void Awake()
-    {
-        CurrentMental = PlayerSession.TryGetValue(KeyMental, out float m) ? Mathf.Clamp(m, 0f, maxMental) : maxMental;
-        IsBroken = PlayerSession.TryGetValue(KeyBroken, out float b) && b > 0.5f;
-    }
+    private int sonBilinenTeslimat = -1;
+    private float hedefMental;
+    private bool breakdownTetiklendi = false;
 
     void Start()
     {
-        OnMentalChanged?.Invoke(CurrentMental, maxMental);
-        if (IsBroken && darknessOnBreakdown) MentalDarkness.Enable(this, true);
+        // Sahne başlarken mevcut teslimat sayısına göre mentali ayarla
+        int mevcutTeslimat = Mathf.Clamp(MadenSayaci.teslimEdilen, 0, toplamTeslimatHedefi);
+        sonBilinenTeslimat = mevcutTeslimat;
+
+        hedefMental = HesaplaHedefMental(mevcutTeslimat);
+        currentMental = hedefMental;
+
+        OnMentalChanged?.Invoke(currentMental, maxMental);
     }
 
-    public void LoseMental(float amount)
+    void Update()
     {
-        CurrentMental = Mathf.Clamp(CurrentMental - amount, 0f, maxMental);
-        PlayerSession.SetValue(KeyMental, CurrentMental);
-        OnMentalChanged?.Invoke(CurrentMental, maxMental);
+        // MadenSayaci.teslimEdilen arttığı an yeni hedefi belirle
+        int guncelTeslimat = Mathf.Clamp(MadenSayaci.teslimEdilen, 0, toplamTeslimatHedefi);
+        if (guncelTeslimat != sonBilinenTeslimat)
+        {
+            sonBilinenTeslimat = guncelTeslimat;
+            hedefMental = HesaplaHedefMental(guncelTeslimat);
+        }
 
-        if (CurrentMental <= 0f) Debug.Log("Mental bitti!");
+        // Mevcut mentali hedef mentale doğru yavaş yavaş azalt
+        if (!Mathf.Approximately(currentMental, hedefMental))
+        {
+            currentMental = Mathf.MoveTowards(currentMental, hedefMental, erimeHizi * Time.deltaTime);
+            OnMentalChanged?.Invoke(currentMental, maxMental);
+        }
+
+        // 4. teslimat tamamlanıp mental 0'a indiğinde çöküşü tetikle
+        if (guncelTeslimat >= toplamTeslimatHedefi && currentMental <= 0.01f && !breakdownTetiklendi)
+        {
+            currentMental = 0f;
+            breakdownTetiklendi = true;
+            TriggerBreakdown();
+        }
     }
 
-    public void RestoreMental(float amount) => LoseMental(-amount);
+    private float HesaplaHedefMental(int teslimSayisi)
+    {
+        float oran = 1f - ((float)teslimSayisi / toplamTeslimatHedefi);
+        return Mathf.Clamp(maxMental * oran, 0f, maxMental);
+    }
 
-    /// <summary>3. madenden sonra çağrılır. Bir kez çalışır.</summary>
+    // Dışarıdan anlık zarar vermek isteyen scriptler (MentalHazard vb.) için
+    public void LoseMental(float miktar)
+    {
+        hedefMental = Mathf.Clamp(hedefMental - miktar, 0f, maxMental);
+    }
+
+    public void MentalArtir(float miktar)
+    {
+        hedefMental = Mathf.Clamp(hedefMental + miktar, 0f, maxMental);
+    }
+
     public void TriggerBreakdown()
     {
-        if (IsBroken) return;
-        IsBroken = true;
-        PlayerSession.SetValue(KeyBroken, 1f);
-
-        LoseMental(breakdownDamage);
-        ScreenFlash.Flash(new Color(0.35f, 0.05f, 0.5f, 0.8f), 0.8f);
-        CameraShake.Shake(0.25f, 0.7f);
-        if (darknessOnBreakdown) MentalDarkness.Enable(this, false);
+        Debug.Log("4. Maden teslim edildi, mental tamamen tükendi!");
+        // Karakterin çöküş animasyonu veya bitiş sahnesi buraya gelecek
     }
 }
