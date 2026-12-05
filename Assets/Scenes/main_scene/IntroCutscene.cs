@@ -103,6 +103,7 @@ public class IntroCutscene : MonoBehaviour
         }
 
         // Siyaha kapan ve sahneyi yükle
+        FindFirstObjectByType<MuzikFade>()?.FadeOutBaslat(perdeFadeSuresi);
         yield return Fade(siyahPerde, 0f, 1f, perdeFadeSuresi);
         SceneManager.LoadScene(sonrakiSahne);
     }
