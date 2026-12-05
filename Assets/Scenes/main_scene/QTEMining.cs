@@ -156,6 +156,9 @@ public class QTEMining : MonoBehaviour
             oyuncuHareketi.oreTutuyor = true;
 
         OyunuKapatveSerbestBirak();
+
+        // Mental sistemi: başarılı kazıyı bildir (3. kazıda çöküş)
+        MentalSistemi.MadenKazildi();
     }
 
     private void QTEKaybedildi()
