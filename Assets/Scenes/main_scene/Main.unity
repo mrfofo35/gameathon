@@ -458,9 +458,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChaserEnemy
   moveSpeed: 3
-  detectionRange: 20
+  detectionRange: 200
   loseRange: 12
-  stopDistance: 20
+  stopDistance: 3
   spriteFacesRight: 0
   avoidLedges: 0
   groundLayer:
