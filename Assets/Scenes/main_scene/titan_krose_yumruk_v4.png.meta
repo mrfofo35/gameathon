@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: 296d68c8402544842a253804e6c997cc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9197805277630868622
+    second: titan_krose_yumruk_v4_0
+  - first:
+      213: 2322883718336314061
+    second: titan_krose_yumruk_v4_1
+  - first:
+      213: 2884004713832462336
+    second: titan_krose_yumruk_v4_2
+  - first:
+      213: 1187137634508589865
+    second: titan_krose_yumruk_v4_3
+  - first:
+      213: -4447180209884644915
+    second: titan_krose_yumruk_v4_4
+  - first:
+      213: 6879577990018203125
+    second: titan_krose_yumruk_v4_5
+  - first:
+      213: 8260281673521504552
+    second: titan_krose_yumruk_v4_6
+  - first:
+      213: 2745347585445813814
+    second: titan_krose_yumruk_v4_7
+  - first:
+      213: 3078799734282124300
+    second: titan_krose_yumruk_v4_8
+  - first:
+      213: 6004847728703898350
+    second: titan_krose_yumruk_v4_9
+  - first:
+      213: 4709576735088627668
+    second: titan_krose_yumruk_v4_10
+  - first:
+      213: -5095775728126184409
+    second: titan_krose_yumruk_v4_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_0
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 5
+        width: 54
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273599105d4da5080800000000000000
+      internalID: -9197805277630868622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_1
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 5
+        width: 89
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca79f54f6a8c3020800000000000000
+      internalID: 2322883718336314061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_2
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 5
+        width: 110
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0083982d10b060820800000000000000
+      internalID: 2884004713832462336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_3
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 5
+        width: 106
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bc16c836f897010800000000000000
+      internalID: 1187137634508589865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_4
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 5
+        width: 140
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9bda949217842c0800000000000000
+      internalID: -4447180209884644915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_5
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 42
+        width: 15
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd71ab7bbb297f50800000000000000
+      internalID: 6879577990018203125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_6
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 3
+        width: 100
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8212beeca6a62a270800000000000000
+      internalID: 8260281673521504552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_7
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 49
+        width: 8
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e597f551f691620800000000000000
+      internalID: 2745347585445813814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_8
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 5
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cf370db081aba20800000000000000
+      internalID: 3078799734282124300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_9
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 5
+        width: 54
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee205b7b131855350800000000000000
+      internalID: 6004847728703898350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_10
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 4
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfc6619617cb5140800000000000000
+      internalID: 4709576735088627668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titan_krose_yumruk_v4_11
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 3
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7243bfd49fa2849b0800000000000000
+      internalID: -5095775728126184409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      titan_krose_yumruk_v4_0: -9197805277630868622
+      titan_krose_yumruk_v4_1: 2322883718336314061
+      titan_krose_yumruk_v4_10: 4709576735088627668
+      titan_krose_yumruk_v4_11: -5095775728126184409
+      titan_krose_yumruk_v4_2: 2884004713832462336
+      titan_krose_yumruk_v4_3: 1187137634508589865
+      titan_krose_yumruk_v4_4: -4447180209884644915
+      titan_krose_yumruk_v4_5: 6879577990018203125
+      titan_krose_yumruk_v4_6: 8260281673521504552
+      titan_krose_yumruk_v4_7: 2745347585445813814
+      titan_krose_yumruk_v4_8: 3078799734282124300
+      titan_krose_yumruk_v4_9: 6004847728703898350
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
