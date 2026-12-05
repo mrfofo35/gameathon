@@ -451,7 +451,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2439.8916, y: 68.92019}
+  m_AnchoredPosition: {x: 0, y: 250}
   m_SizeDelta: {x: 1400, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1863814664
@@ -501,8 +501,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1
-  m_fontSizeBase: 1
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -687,9 +687,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroCutscene
   satirlar:
-  - "\xC7ok eski zamanlarda, da\u011Flar\u0131n derinliklerinde bir krall\u0131k vard\u0131..."
-  - "Kristaller onun kalbiydi. Kristaller s\xF6nd\xFC\u011F\xFCnde, krall\u0131k da s\xF6nd\xFC."
-  - "Geriye tek bir madenci kald\u0131."
+  - "D\xFCnya art\u0131k kristallerle \u0131\u015F\u0131yordu; her lamba, her makine, her \u015Fehir onlar\u0131n k\u0131r\u0131lgan \u0131\u015F\u0131\u011F\u0131yla ya\u015F\u0131yordu."
+  - "Ama bu \u0131\u015F\u0131\u011F\u0131 toplayabilecek tek bir el vard\u0131: \xE7ocuklu\u011Fundan beri g\xFCc\xFC y\xFCz\xFCnden korkulan o el."
+  - "Devletler onu \xF6d\xFCllendirmedi, bir madene s\xFCrg\xFCn etti; \xE7\xFCnk\xFC g\xFC\xE7l\xFCy\xFC sevmezler, sadece kullan\u0131rlar."
+  - "Her ay bir gemi gelir, f\u0131\xE7\u0131lar dolar, d\xFCnya \u0131\u015F\u0131y\u0131 al\u0131r; onun i\xE7indeki karanl\u0131\u011F\u0131 ise kimse sormaz."
   sonrakiSahne: Main
   hikayeYazisi: {fileID: 1863814664}
   harfSuresi: 0.04
