@@ -169,14 +169,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.7686275, g: 0.7686275, b: 0.7686275, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 508911431352352944, guid: 71d69370e73db2f49a196fabff2cc25c, type: 3}
+  m_Sprite: {fileID: 6720813778976781821, guid: 494b4d206317f7947aa93c6f5a115d28, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -286,6 +286,7 @@ GameObject:
   - component: {fileID: 198609061}
   - component: {fileID: 198609062}
   - component: {fileID: 198609063}
+  - component: {fileID: 198609064}
   m_Layer: 0
   m_Name: YesilDusman
   m_TagString: Untagged
@@ -468,6 +469,35 @@ MonoBehaviour:
     m_Bits: 0
   ledgeCheckForward: 0.6
   ledgeCheckDepth: 1.5
+--- !u!114 &198609064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198609057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad549d5be6bd1443a9fff22288ac884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 50
+  currentHealth: 0
+  showHealthBar: 1
+  knockbackForce: 4
+  stunOnHit: 1
+  stunTime: 0.15
+  showDamageNumbers: 1
+  hitTrigger: Hit
+  dieTrigger: Die
+  deathDelay: 0.4
+  fadeOnDeath: 1
+  dropPrefab: {fileID: 0}
+  dropChance: 1
+  dropCount: 1
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &364875582
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,7 +648,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6647319797865318400, guid: 3f2e4172df33f854099aeff96fb4fb37, type: 3}
+  m_Sprite: {fileID: -1979312494304662164, guid: bf40c689a8b051d4485c38d1b2e362e9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -699,6 +729,11 @@ MonoBehaviour:
   lowThreshold: 0.3
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   lowColor: {r: 1, g: 0.6, b: 0.6, a: 1}
+  pulseWhenLow: 1
+  shakeOnDamage: 1
+  shakeTarget: {fileID: 0}
+  shakeAmount: 6
+  shakeDuration: 0.2
 --- !u!1 &473981091
 GameObject:
   m_ObjectHideFlags: 0
@@ -859,7 +894,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4323563192726608641, guid: ef79ef2745ec85148af68d2ff5254c98, type: 3}
+  m_Sprite: {fileID: -107075356509444495, guid: 8da5ad8b51492664f849f4daeede1c6e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1012,7 +1047,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6608411957600556270, guid: 2051e332c018c5441b67a23eba02a159, type: 3}
+  m_Sprite: {fileID: -4620939577449296736, guid: 249a4c7eadba55948ab94459d90beaa8, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1044,6 +1079,7 @@ GameObject:
   - component: {fileID: 1433774118}
   - component: {fileID: 1433774122}
   - component: {fileID: 1433774123}
+  - component: {fileID: 1433774124}
   m_Layer: 0
   m_Name: MaviDusman
   m_TagString: Untagged
@@ -1183,8 +1219,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1433774117}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -73.97, y: 8, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.3, y: 5.7, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1221,6 +1257,35 @@ MonoBehaviour:
   moveSpeed: 2
   waitTime: 1
   spriteFacesRight: 0
+--- !u!114 &1433774124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433774117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad549d5be6bd1443a9fff22288ac884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 50
+  currentHealth: 0
+  showHealthBar: 1
+  knockbackForce: 4
+  stunOnHit: 1
+  stunTime: 0.15
+  showDamageNumbers: 1
+  hitTrigger: Hit
+  dieTrigger: Die
+  deathDelay: 0.4
+  fadeOnDeath: 1
+  dropPrefab: {fileID: 0}
+  dropChance: 1
+  dropCount: 1
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1504627534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1313,6 +1378,7 @@ GameObject:
   - component: {fileID: 1533477825}
   - component: {fileID: 1533477824}
   - component: {fileID: 1533477829}
+  - component: {fileID: 1533477830}
   - component: {fileID: 1533477823}
   m_Layer: 0
   m_Name: hero
@@ -1512,10 +1578,51 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   invincibleTime: 0.5
+  knockbackForce: 6
+  showDamageNumbers: 1
+  enableRegen: 1
+  regenDelay: 5
+  regenPerSecond: 5
+  regenRampTime: 2
+  reloadSceneOnDeath: 1
+  reloadDelay: 2
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
   enableTestKeys: 1
   damageKey: 104
   healKey: 106
   testAmount: 20
+--- !u!114 &1533477830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533477822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dfcf1b96adc43a4c98a5cdcd042ddcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  attackKey: 102
+  alsoLeftClick: 1
+  damage: 20
+  attackRange: 10
+  attackOffset: {x: 0.9, y: 0.2}
+  cooldown: 0.4
+  hitDelay: 0.1
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  critChance: 0.1
+  critMultiplier: 2
+  sprite: {fileID: 0}
+  spriteFacesRight: 1
+  animator: {fileID: 0}
+  attackTrigger: Attack
+  hitStopTime: 0.05
+  lifeStealPercent: 0
 --- !u!1 &1562041650
 GameObject:
   m_ObjectHideFlags: 0
