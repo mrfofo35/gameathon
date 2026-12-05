@@ -621,8 +621,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: dadadadad
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -832,10 +832,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroCutscene
   satirlar:
-  - "D\xFCnya art\u0131k kristallerle \u0131\u015F\u0131yordu; her lamba, her makine, her \u015Fehir onlar\u0131n k\u0131r\u0131lgan \u0131\u015F\u0131\u011F\u0131yla ya\u015F\u0131yordu."
-  - "Ama bu \u0131\u015F\u0131\u011F\u0131 toplayabilecek tek bir el vard\u0131: \xE7ocuklu\u011Fundan beri g\xFCc\xFC y\xFCz\xFCnden korkulan o el."
-  - "Devletler onu \xF6d\xFCllendirmedi, bir madene s\xFCrg\xFCn etti; \xE7\xFCnk\xFC g\xFC\xE7l\xFCy\xFC sevmezler, sadece kullan\u0131rlar."
-  - "Her ay bir gemi gelir, f\u0131\xE7\u0131lar dolar, d\xFCnya \u0131\u015F\u0131y\u0131 al\u0131r; onun i\xE7indeki karanl\u0131\u011F\u0131 ise kimse sormaz."
+  - DUNYA ARTIK KRISTALLERLE ISIYORDU; HER LAMBA, HER MAKINE, HER SEHIR ONLARIN KIRILGAN ISIGIYLA YASIYORDU.
+  - 'AMA BU ISIGI TOPLAYABILECEK TEK BIR EL VARDI: COCUKLUGUNDAN BERI GUCU YUZUNDEN KORKULAN O EL.'
+  - DEVLETLER ONU ODULLENDIRMEDI, BIR MADENE SURGUN ETTI; CUNKU GUCLUYU SEVMEZLER, SADECE KULLANIRLAR.
+  - HER AY BIR GEMI GELIR, FICILAR DOLAR, DUNYA ISIGI ALIR; ONUN ICINDEKI KARANLIGI ISE KIMSE SORMAZ.
   sonrakiSahne: Main
   hikayeYazisi: {fileID: 1863814664}
   harfSuresi: 0.04

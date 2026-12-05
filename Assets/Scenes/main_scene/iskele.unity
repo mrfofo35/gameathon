@@ -352,7 +352,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FiciBirakma
   bosFiciSprite: {fileID: 3393933434787610899, guid: b14d799f28b84654698905dd88ad1cae, type: 3}
   doluFiciSprite: {fileID: 1654238030842400822, guid: 11d2d205a0e169744afe45416a66d3ae, type: 3}
-  birdenFazlaBirakilabilir: 1
 --- !u!61 &234079612
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -740,6 +739,99 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.503}
+--- !u!1 &908781084
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 908781086}
+  - component: {fileID: 908781085}
+  - component: {fileID: 908781087}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!61 &908781085
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908781084}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!4 &908781086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908781084}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 19.2, y: 6.7376, z: 0}
+  m_LocalScale: {x: 10, y: 10, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &908781087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908781084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee26b20d08adcd94595be3023b09d869, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SahneGecisBlogu
+  sonrakiSahne: SLOWWALK
+  gerekenTeslimat: 2
 --- !u!1 &941783131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1241,8 +1333,17 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   invincibleTime: 0.5
-  knockbackForce: 6
   showDamageNumbers: 1
+  knockbackHorizontal: 7
+  knockbackUp: 4
+  hitStunTime: 0.25
+  disableWhileStunned: []
+  shakeCamera: 1
+  redScreenFlash: 1
+  squashOnHit: 1
+  heartsOnHeal: 1
+  regenHearts: 1
+  regenHeartInterval: 1.2
   enableRegen: 1
   regenDelay: 5
   regenPerSecond: 5
@@ -1411,7 +1512,7 @@ Transform:
   m_GameObject: {fileID: 1768424620}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.38, y: 5.26, z: 0}
+  m_LocalPosition: {x: 11.86, y: 5.26, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1432,3 +1533,4 @@ SceneRoots:
   - {fileID: 234079609}
   - {fileID: 474429422}
   - {fileID: 1659338781}
+  - {fileID: 908781086}
