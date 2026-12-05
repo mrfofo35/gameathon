@@ -9,6 +9,9 @@ public class OrePickup : MonoBehaviour
     public int maxCapacity = 3;
     public List<OreRarity> collectedOres = new List<OreRarity>();
 
+    [Header("Mental Çöküşü")]
+    public int breakdownAtOreCount = 3;   // Bu kadar maden toplanınca çöküş başlar
+
     [Header("UI Bağlantıları")]
     public TextMeshProUGUI statusText;    
     public TextMeshProUGUI inventoryText; 
@@ -16,9 +19,11 @@ public class OrePickup : MonoBehaviour
     private bool nearOre = false;
     private GameObject currentOreObj;     
     private MonoBehaviour heroMovementScript;
+    private PlayerMental mental;
 
     void Start()
     {
+        mental = GetComponent<PlayerMental>();
         // Hero Movement scriptini bileşen olarak alıyoruz
         Component movementComp = GetComponent("HeroMovement");
         if (movementComp != null)
@@ -59,6 +64,10 @@ public class OrePickup : MonoBehaviour
         currentOreObj = null;
 
         UpdateUI();
+
+        // 3. maden: mental çöküşü (sadece bir kez çalışır)
+        if (mental != null && collectedOres.Count >= breakdownAtOreCount)
+            mental.TriggerBreakdown();
     }
 
     void UpdateHeroOreCount(int count)

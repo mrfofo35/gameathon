@@ -39,12 +39,14 @@ public class PlayerAttack : MonoBehaviour
     public bool IsAttacking { get; private set; }
 
     private PlayerHealth health;
+    private MentalSistemi mental;
     private float nextAttackTime;
     private bool hitStopping;
 
     private void Awake()
     {
         health = GetComponent<PlayerHealth>();
+        mental = GetComponent<MentalSistemi>();
         if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
     }
@@ -90,6 +92,15 @@ public class PlayerAttack : MonoBehaviour
 
             bool crit = Random.value < critChance;
             float dmg = crit ? damage * critMultiplier : damage;
+
+            // Mental çöküşünden sonra: güç düşer ve düşman tek vuruşta ölmez
+            if (mental != null && mental.CokusYasandi)
+            {
+                dmg *= mental.SaldiriCarpani;
+                if (target is EnemyHealth zayif)
+                    dmg = Mathf.Min(dmg, zayif.maxHealth * mental.tekVurusMaxOran);
+                dmg = Mathf.Max(1f, dmg);
+            }
 
             if (target is EnemyHealth enemy) enemy.TakeDamage(dmg, transform.position, crit);
             else target.TakeDamage(dmg, transform.position);
