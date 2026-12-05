@@ -508,6 +508,7 @@ GameObject:
   m_Component:
   - component: {fileID: 362969717}
   - component: {fileID: 362969716}
+  - component: {fileID: 362969718}
   m_Layer: 0
   m_Name: MUZIK
   m_TagString: Untagged
@@ -526,7 +527,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a445012a87416b6429dcbff530d82ec8, type: 3}
+  m_Resource: {fileID: 8300000, guid: 569f91373203d814f8c78c15ba9936e7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -627,6 +628,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &362969718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362969715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d9b329ec8910ee4aae5f0b096859a29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MuzikFade
+  hedefSes: 0.4
+  fadeInSuresi: 3
+  sahneDegisinceDevamEt: 0
 --- !u!1 &364875582
 GameObject:
   m_ObjectHideFlags: 0
