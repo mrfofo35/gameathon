@@ -5,7 +5,7 @@ using System.Collections;
 [RequireComponent(typeof(AudioSource))]
 public class MuzikFade : MonoBehaviour
 {
-    [SerializeField] private float hedefSes = 0.4f;
+    [SerializeField] private float hedefSes = 1.0f;
     [SerializeField] private float fadeInSuresi = 2f;
     [SerializeField] private bool sahneDegisinceDevamEt = false;
 

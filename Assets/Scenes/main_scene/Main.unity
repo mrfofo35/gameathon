@@ -301,7 +301,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 569f91373203d814f8c78c15ba9936e7, type: 3}
+  m_Resource: {fileID: 8300000, guid: a445012a87416b6429dcbff530d82ec8, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1320,7 +1320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroMovement
   speed: 12
-  runSpeed: 20
+  runSpeed: 50
   jumpForce: 10
 --- !u!95 &1533477824
 Animator:
