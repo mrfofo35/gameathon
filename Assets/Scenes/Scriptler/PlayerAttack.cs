@@ -32,7 +32,8 @@ public class PlayerAttack : MonoBehaviour
     [Header("Efektler")]
     public Animator animator;
     public string attackTrigger = "Attack";                 // Animator'da yoksa yok sayılır
-    public float hitStopTime = 0.05f;                       // 0 = kapalı
+    public float hitStopTime = 0.06f;                       // 0 = kapalı
+    public float critHitStopTime = 0.11f;                   // Kritik vuruşta daha uzun donma
     [Range(0f, 100f)] public float lifeStealPercent = 0f;   // Verilen hasarın % kaçı can olarak dönsün
 
     public bool IsAttacking { get; private set; }
@@ -77,6 +78,7 @@ public class PlayerAttack : MonoBehaviour
 
         HashSet<IDamageable> done = new HashSet<IDamageable>();
         float totalDamage = 0f;
+        bool anyCrit = false;
 
         foreach (Collider2D hit in hits)
         {
@@ -93,6 +95,7 @@ public class PlayerAttack : MonoBehaviour
             else target.TakeDamage(dmg, transform.position);
 
             totalDamage += dmg;
+            if (crit) anyCrit = true;
         }
 
         if (done.Count == 0) return;
@@ -100,15 +103,16 @@ public class PlayerAttack : MonoBehaviour
         if (lifeStealPercent > 0f && health != null)
             health.Heal(totalDamage * lifeStealPercent / 100f);
 
-        if (hitStopTime > 0f && !hitStopping) StartCoroutine(HitStop());
+        float stop = anyCrit ? critHitStopTime : hitStopTime;
+        if (stop > 0f && !hitStopping) StartCoroutine(HitStop(stop));
     }
 
-    private IEnumerator HitStop()
+    private IEnumerator HitStop(float duration)
     {
         hitStopping = true;
         float previous = Time.timeScale;
         Time.timeScale = 0.05f;
-        yield return new WaitForSecondsRealtime(hitStopTime);
+        yield return new WaitForSecondsRealtime(duration);
         Time.timeScale = previous;
         hitStopping = false;
     }

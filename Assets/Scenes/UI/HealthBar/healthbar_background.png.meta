@@ -118,9 +118,9 @@ TextureImporter:
       name: healthbar_background_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 3
-        width: 250
+        x: 75
+        y: 23
+        width: 298
         height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
